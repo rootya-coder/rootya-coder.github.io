@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#02090e">
+  <meta name="description" content="DEEPSEEK / ABYSS — иммерсивный концепт-сайт о глубине мышления, ясности и интеллекте, который умеет видеть суть.">
+  <title>DEEPSEEK / ABYSS — Глубже мысли</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23020b12'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%235df5e7' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23ffbd73'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><i id="scrollBar"></i></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"><span></span></div>
+
+  <!-- ══════════════ NAVIGATION ══════════════ -->
+  <header class="site-header" id="siteHeader">
+    <a class="brand" href="#top" aria-label="DeepSeek Abyss — в начало">
+      <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
+        <circle cx="22" cy="22" r="19.5" fill="none" stroke="currentColor" stroke-opacity=".28"/>
+        <path d="M5 24.5c6.5-1.2 9-7.6 16.4-8.2 5.5-.5 8.9 2.3 11.6 4.7-3.4-.8-6.2-.3-9.3 1.8-3.2 2.2-4.6 5.2-9.4 6.2-4.3.9-7.7-.6-9.3-4.5Z" fill="currentColor"/>
+        <circle cx="25.2" cy="19.5" r="1.45" fill="#041018"/>
+        <path d="M32.5 15.5c3.6-.5 5.8.9 6.5 3.7-2.7-1.1-4.9-.7-6.9.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="34.5" cy="30.5" r="2" fill="#62ffe9"/>
+      </svg>
+      <span class="brand-word">DEEPSEEK</span>
+      <span class="brand-slash">/</span>
+      <span class="brand-sub">ABYSS</span>
+    </a>
+    <nav class="nav-links" aria-label="Основная навигация">
+      <a href="#manifesto" data-section="manifesto"><span>01</span>Манифест</a>
+      <a href="#neural" data-section="neural"><span>02</span>Нейрополе</a>
+      <a href="#facets" data-section="facets"><span>03</span>Грани</a>
+      <a href="#finale" data-section="finale"><span>04</span>Горизонт</a>
+    </nav>
+    <div class="header-tools">
+      <span class="status-pill"><i></i>СИГНАЛ АКТИВЕН</span>
+      <button class="sound-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="Включить окружающий звук">
+        <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="sound-label">Звук</span>
+      </button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Открыть меню">
+        <i></i><i></i>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav aria-label="Мобильная навигация">
+      <a href="#manifesto"><span>01</span>Манифест</a>
+      <a href="#neural"><span>02</span>Нейрополе</a>
+      <a href="#facets"><span>03</span>Грани</a>
+      <a href="#finale"><span>04</span>Горизонт</a>
+    </nav>
+    <p>Глубина — это не место.<br>Это способ видеть.</p>
+  </div>
+
+  <!-- ══════════════ DEPTH RAIL ══════════════ -->
+  <aside class="depth-rail" aria-hidden="true">
+    <span class="depth-label">ГЛУБИНА</span>
+    <div class="depth-track"><i id="depthFill"></i><b id="depthMarker"></b></div>
+    <span class="depth-value"><i>−</i><span id="depthValue">0000</span><small>М</small></span>
+  </aside>
+
+  <main id="main">
+    <!-- ══════════════ HERO ══════════════ -->
+    <section class="hero" id="top">
+      <canvas id="abyssCanvas" aria-hidden="true"></canvas>
+      <div class="hero-vignette" aria-hidden="true"></div>
+      <div class="hero-grid" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <div class="hero-kicker">
+          <span class="kicker-index">D/S — 001</span>
+          <span class="kicker-line"></span>
+          <span>ИНТЕЛЛЕКТ НА ГЛУБИНЕ ФОРМЫ</span>
+        </div>
+
+        <h1 class="hero-title" aria-label="Глубже мысли">
+          <span class="title-row title-row-one"><span><span class="title-outline">ГЛУБЖЕ</span></span></span>
+          <span class="title-row title-row-two"><span>МЫСЛИ<span class="title-dot">.</span></span></span>
+        </h1>
+
+        <div class="hero-bottom">
+          <p class="hero-lead">
+            Не просто отвечает. <strong>Погружается в суть.</strong><br>
+            Там, где другие видят шум, рождается ясность.
+          </p>
+          <div class="hero-actions">
+            <a href="#manifesto" class="btn btn-primary" data-magnetic>
+              <span class="btn-label">Начать погружение</span>
+              <span class="btn-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m0 0 6-6m-6 6-6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </a>
+            <a href="#neural" class="btn btn-ghost" data-magnetic>
+              <span class="btn-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 7 7 5-7 5V7Z" fill="currentColor"/></svg></span>
+              <span class="btn-label">Прикоснуться к мысли</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-caption" aria-hidden="true">
+        <span>55°17′ С.Ш.</span><span>14°15′ В.Д.</span><span>ЭКСПЕДИЦИЯ В ГЛУБИНУ</span>
+      </div>
+      <div class="scroll-cue" aria-hidden="true"><span></span><em>СКРОЛЛ</em></div>
+      <div class="hero-coordinates" aria-hidden="true"><span>DEEP SEEK</span><span>ABYSSAL INTELLIGENCE</span><span>© 2026</span></div>
+    </section>
+
+    <!-- ══════════════ MARQUEE ══════════════ -->
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee">
+        <div class="marquee-track">
+          <span>ГЛУБИНА</span><i>✦</i><span>ЯСНОСТЬ</span><i>✦</i><span>СМЕЛОСТЬ</span><i>✦</i><span>ТОЧНОСТЬ</span><i>✦</i><span>КРАСОТА</span><i>✦</i>
+          <span>ГЛУБИНА</span><i>✦</i><span>ЯСНОСТЬ</span><i>✦</i><span>СМЕЛОСТЬ</span><i>✦</i><span>ТОЧНОСТЬ</span><i>✦</i><span>КРАСОТА</span><i>✦</i>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════ MANIFESTO ══════════════ -->
+    <section class="manifesto section" id="manifesto">
+      <div class="ambient-glow glow-left" aria-hidden="true"></div>
+      <div class="container">
+        <header class="section-heading" data-reveal>
+          <div class="section-tag"><span>01</span><i></i><em>МАНИФЕСТ</em></div>
+          <p class="section-aside">Почему глубина важнее громкости</p>
+        </header>
+
+        <div class="manifesto-statement" data-words>
+          <p class="statement-line">Сложность — это не шум.</p>
+          <p class="statement-line indent">Это среда, <span class="soft">в которой</span></p>
+          <p class="statement-line"><span class="gradient-text">рождается ясность.</span></p>
+        </div>
+
+        <div class="manifesto-foot">
+          <div class="manifest-index" data-reveal>
+            <span class="big-number">01</span>
+            <svg viewBox="0 0 120 120" aria-hidden="true" class="rotating-seal">
+              <defs><path id="sealCircle" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+              <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-opacity=".22"/>
+              <text font-size="8.2" letter-spacing="2.2" fill="currentColor" font-family="JetBrains Mono"><textPath href="#sealCircle">ГЛУБЖЕ ПОВЕРХНОСТИ • ГЛУБЖЕ ПОВЕРХНОСТИ • </textPath></text>
+              <circle cx="60" cy="60" r="9" fill="none" stroke="currentColor" stroke-width="1.2"/>
+              <circle cx="60" cy="60" r="3.6" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="manifesto-copy" data-reveal>
+            <p class="lead">Мы верим: настоящий интеллект начинается там, где заканчивается очевидное.</p>
+            <p>Он не повышает голос. Он задаёт точный вопрос. Отделяет существенное от случайного, держит в уме всю картину и находит ход, который меняет всё.</p>
+            <p>Это не про количество слоёв. Это про качество взгляда.</p>
+            <div class="signature"><span class="signature-line"></span><span>DEEPSEEK / ABYSS</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ NEURAL FIELD ══════════════ -->
+    <section class="neural section" id="neural">
+      <div class="container">
+        <header class="section-heading" data-reveal>
+          <div class="section-tag"><span>02</span><i></i><em>ЖИВОЕ ПОЛЕ</em></div>
+          <p class="section-aside">Интерактивный эксперимент</p>
+        </header>
+        <div class="neural-intro">
+          <h2 class="display-title" data-reveal>Не алгоритм.<br><span class="serif-accent">Организм.</span></h2>
+          <div class="neural-desc" data-reveal>
+            <p>Мысль не движется по прямой. Она вспыхивает, тянется к другой, меняет форму целого.</p>
+            <p class="muted">Это живое поле из нейронов и связей. Оно реагирует на ваше присутствие.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="container-wide">
+        <div class="field-shell" id="fieldShell" data-reveal data-mode="0">
+          <canvas id="synapseCanvas" aria-label="Интерактивное поле светящихся нейронов. Двигайте курсором, нажимайте, чтобы создать импульс."></canvas>
+          <div class="field-scan" aria-hidden="true"></div>
+          <div class="field-hud hud-tl">
+            <span class="live-dot"></span>
+            <div><small>СИНАПТИЧЕСКОЕ ПОЛЕ</small><strong>SYNAPSE&nbsp;/&nbsp;LIVE</strong></div>
+          </div>
+          <div class="field-hud hud-tr">
+            <div><small>НЕЙРОНОВ</small><strong id="nodeCount">—</strong></div>
+            <div><small>АКТИВНЫХ СВЯЗЕЙ</small><strong id="linkCount">—</strong></div>
+          </div>
+          <div class="field-center-copy" aria-hidden="true"><span>ПРИСУТСТВИЕ МЕНЯЕТ ВСЁ</span></div>
+          <div class="field-controls">
+            <div class="mode-switch" role="group" aria-label="Режим нейронного поля">
+              <button type="button" class="mode-btn is-active" data-mode="0" aria-pressed="true"><span>01</span>Дрейф</button>
+              <button type="button" class="mode-btn" data-mode="1" aria-pressed="false"><span>02</span>Фокус</button>
+              <button type="button" class="mode-btn" data-mode="2" aria-pressed="false"><span>03</span>Синтез</button>
+            </div>
+            <p class="mode-caption" id="modeCaption"><span>Свободная ассоциация.</span> Поле дрейфует сквозь собственные смыслы.</p>
+          </div>
+          <div class="field-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="1.2"/><circle cx="12" cy="12" r="6" fill="none" stroke="currentColor"/></svg><span>Двигайте курсором. Нажмите — импульс пройдёт по сети.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ FACETS / BENTO ══════════════ -->
+    <section class="facets section" id="facets">
+      <div class="ambient-glow glow-right" aria-hidden="true"></div>
+      <div class="container">
+        <header class="section-heading" data-reveal>
+          <div class="section-tag"><span>03</span><i></i><em>ГРАНИ ОДНОЙ ГЛУБИНЫ</em></div>
+          <p class="section-aside">Четыре измерения ясности</p>
+        </header>
+        <div class="facets-heading">
+          <h2 class="display-title" data-reveal>Сила — не в одном<br>навыке. <span class="text-warm">Она в цельности.</span></h2>
+          <p data-reveal>Когда зрение, память, язык и действие настроены на одну волну, сложное становится изящным.</p>
+        </div>
+
+        <div class="bento">
+          <!-- VISION -->
+          <article class="bento-card card-vision" data-reveal data-tilt>
+            <div class="card-glow" aria-hidden="true"></div>
+            <div class="card-top">
+              <span class="card-index">01 / ЯСНОСТЬ</span>
+              <span class="card-glyph" aria-hidden="true">◉</span>
+            </div>
+            <div class="vision-copy">
+              <h3>Видеть<br>суть.</h3>
+              <p>За деталями — структуру. За вопросом — настоящую задачу. Взор, который не теряется в шуме и находит центр тяжести смысла.</p>
+            </div>
+            <div class="aperture" id="aperture" aria-hidden="true">
+              <div class="aperture-halo"></div>
+              <div class="orbit orbit-a"><i></i><i></i><i></i></div>
+              <div class="orbit orbit-b"><i></i><i></i></div>
+              <div class="orbit orbit-c"><i></i></div>
+              <div class="lens-ticks"></div>
+              <div class="aperture-core"><span></span></div>
+              <div class="aperture-cross cross-x"></div>
+              <div class="aperture-cross cross-y"></div>
+              <div class="aperture-label label-a">ФОКУС</div>
+              <div class="aperture-label label-b">ГЛУБИНА 10 994 М</div>
+            </div>
+            <div class="card-foot"><span>СМОТРЕТЬ ГЛУБЖЕ</span><span class="line-arrow" aria-hidden="true">⟶</span></div>
+          </article>
+
+          <!-- CONTEXT -->
+          <article class="bento-card card-context" data-reveal data-tilt>
+            <div class="card-glow" aria-hidden="true"></div>
+            <div class="card-top">
+              <span class="card-index">02 / ПАМЯТЬ</span>
+              <span class="card-glyph warm" aria-hidden="true">◎</span>
+            </div>
+            <div class="context-copy">
+              <h3>Держать нить.</h3>
+              <p>Не терять главное на сотой странице разговора. Связывать далёкое. Возвращаться к смыслу, а не к шуму.</p>
+            </div>
+            <div class="memory-rings" aria-hidden="true">
+              <svg viewBox="0 0 260 260">
+                <defs>
+                  <linearGradient id="warmGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffdba8"/><stop offset=".5" stop-color="#ffbd73"/><stop offset="1" stop-color="#ff7452"/></linearGradient>
+                  <filter id="warmGlow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                </defs>
+                <circle cx="130" cy="130" r="106" fill="none" stroke="rgba(255,190,120,.12)" stroke-width="1"/>
+                <circle cx="130" cy="130" r="88" fill="none" stroke="rgba(255,190,120,.2)" stroke-width="1" stroke-dasharray="2 7"/>
+                <circle class="ring-progress ring-one" cx="130" cy="130" r="70" fill="none" stroke="url(#warmGrad)" stroke-width="1.4" stroke-dasharray="310 440" stroke-linecap="round"/>
+                <circle class="ring-progress ring-two" cx="130" cy="130" r="52" fill="none" stroke="rgba(255,218,170,.55)" stroke-width="1" stroke-dasharray="138 327" stroke-linecap="round"/>
+                <circle cx="130" cy="130" r="31" fill="rgba(255,160,95,.06)" stroke="rgba(255,190,120,.28)" stroke-width="1"/>
+                <circle cx="130" cy="130" r="4" fill="#ffe1b8" filter="url(#warmGlow)"/>
+                <g class="orbit-node"><circle cx="130" cy="60" r="3.2" fill="#ffce91"/><circle cx="130" cy="60" r="7" fill="none" stroke="rgba(255,206,145,.32)"/></g>
+                <g class="orbit-node-reverse"><circle cx="173.4" cy="140.3" r="2.6" fill="#fff1dc"/><circle cx="182" cy="130" r="1.8" fill="#ffb37a"/></g>
+              </svg>
+              <span class="rings-caption">ВСЁ СВЯЗАНО</span>
+            </div>
+            <div class="card-foot"><span>КОНТЕКСТ БЕЗ КОНЦА</span><span class="line-arrow" aria-hidden="true">⟶</span></div>
+          </article>
+
+          <!-- CODE / CRAFT -->
+          <article class="bento-card card-code" data-reveal data-tilt>
+            <div class="card-glow" aria-hidden="true"></div>
+            <div class="card-top">
+              <span class="card-index">03 / РЕМЕСЛО</span>
+              <span class="card-glyph" aria-hidden="true">⌘</span>
+            </div>
+            <div class="code-copy">
+              <h3>Мысль<br>становится<br>кодом.</h3>
+              <p>Точная архитектура. Чистые детали. Характер — в каждой строке.</p>
+            </div>
+            <div class="code-window" aria-hidden="true">
+              <div class="code-titlebar"><span class="window-dots"><i></i><i></i><i></i></span><span>insight.ts</span><span class="code-lang">TS</span></div>
+              <div class="code-body">
+                <div class="code-line"><span class="ln">01</span><span><b class="kw">const</b> <b class="var">signal</b> = <b class="fn">await</b> deepseek.<b class="fn">seek</b>({</span></div>
+                <div class="code-line"><span class="ln">02</span><span>&nbsp;&nbsp;<b class="prop">depth</b>: <b class="str">"abyss"</b>,</span></div>
+                <div class="code-line"><span class="ln">03</span><span>&nbsp;&nbsp;<b class="prop">clarity</b>: <b class="num">Infinity</b>,</span></div>
+                <div class="code-line"><span class="ln">04</span><span>&nbsp;&nbsp;<b class="prop">compromise</b>: <b class="kw">false</b></span></div>
+                <div class="code-line"><span class="ln">05</span><span>});</span></div>
+                <div class="code-line active"><span class="ln">06</span><span><b class="var">signal</b>.<b class="fn">build</b>(<b class="str">"something unforgettable"</b>);<i class="code-caret"></i></span></div>
+              </div>
+              <div class="code-status"><span><i></i>ВСЕ ПРОВЕРКИ ПРОЙДЕНЫ</span><span>0 ошибок · 100% ясности</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ INTERLUDE ══════════════ -->
+    <section class="interlude" aria-label="Цитата">
+      <div class="container">
+        <div class="interlude-inner" data-reveal>
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <p>Гениальность — это не добавить ещё немного.<br>Это <em>убрать лишнее</em> и оставить неизбежное.</p>
+          <div class="quote-by"><span></span>ФИЛОСОФИЯ DEEPSEEK / ABYSS</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ FINALE ══════════════ -->
+    <section class="finale" id="finale">
+      <canvas id="finaleCanvas" aria-hidden="true"></canvas>
+      <div class="finale-glow" aria-hidden="true"></div>
+      <div class="finale-rings" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="container finale-content">
+        <div class="section-tag light" data-reveal><span>04</span><i></i><em>ГОРИЗОНТ</em></div>
+        <h2 class="finale-title">
+          <span class="finale-line one" data-reveal>Не смотри</span>
+          <span class="finale-line two" data-reveal>в глубину.</span>
+          <span class="finale-line three gradient-text" data-reveal>Стань ею.</span>
+        </h2>
+        <div class="finale-bottom">
+          <p data-reveal>Хороший интерфейс показывает возможности.<br><strong>Выдающийся — заставляет почувствовать их.</strong></p>
+          <button class="orb-button" id="orbButton" type="button" aria-label="Вернуться к началу и выпустить импульс" data-magnetic>
+            <svg class="orb-text" viewBox="0 0 160 160" aria-hidden="true">
+              <defs><path id="orbCircle" d="M80,80 m-62,0 a62,62 0 1,1 124,0 a62,62 0 1,1 -124,0"/></defs>
+              <text font-size="10" letter-spacing="2.55" font-family="JetBrains Mono" font-weight="500"><textPath href="#orbCircle">ПОГРУЗИТЬСЯ СНОВА • DEEPSEEK ABYSS • </textPath></text>
+            </svg>
+            <span class="orb-core"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m0 0-7 7m7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </div>
+      </div>
+      <div class="finale-depth" aria-hidden="true"><span>10 994</span><small>МЕТРОВ ПОД ПОВЕРХНОСТЬЮ</small></div>
+    </section>
+  </main>
+
+  <!-- ══════════════ FOOTER ══════════════ -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="DeepSeek Abyss — наверх">
+          <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
+            <circle cx="22" cy="22" r="19.5" fill="none" stroke="currentColor" stroke-opacity=".28"/>
+            <path d="M5 24.5c6.5-1.2 9-10.8 16.4-8.2 5.5 2.3 8.9 2.3 11.6 4.7-3.4-.8-6.2-.3-9.3 1.8-3.2 2.2-4.6 5.2-9.4 6.2-4.3.9-7.7-.6-9.3-4.5Z" fill="currentColor"/>
+            <circle cx="25.2" cy="19.5" r="1.45" fill="#041018"/>
+            <circle cx="34.5" cy="30.5" r="2" fill="#62ffe9"/>
+          </svg>
+          <span class="brand-word">DEEPSEEK</span><span class="brand-slash">/</span><span class="brand-sub">ABYSS</span>
+        </a>
+        <p>Глубина, которая думает.<br>Красота, которая работает.</p>
+      </div>
+      <div class="footer-col">
+        <span class="footer-label">НАВИГАЦИЯ</span>
+        <a href="#manifesto">Манифест</a>
+        <a href="#neural">Нейрополе</a>
+        <a href="#facets">Грани</a>
+      </div>
+      <div class="footer-col">
+        <span class="footer-label">СДЕЛАНО ВРУЧНУЮ</span>
+        <span>Семантический HTML</span>
+        <span>CSS + Canvas 2D</span>
+        <span>Web Audio · 0 библиотек</span>
+      </div>
+      <div class="footer-col footer-stamp">
+        <span class="footer-label">ЭКСПЕДИЦИЯ</span>
+        <div class="stamp-ring"><span>D/S</span><small>2026</small></div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 DEEPSEEK / ABYSS — независимый концепт-проект.</span>
+      <span>Дизайн и разработка: <strong>DeepSeek</strong></span>
+      <a href="#top">На поверхность ↑</a>
+    </div>
+  </footer>
+
+  <div class="sr-only" id="liveRegion" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
